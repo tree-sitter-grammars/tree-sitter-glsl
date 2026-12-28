@@ -20,20 +20,24 @@
   "license": "MIT",
   "dependencies": {
     "node-addon-api": "^7.1.0",
-    "node-gyp-build": "^4.8.0"
+    "node-gyp-build": "^4.8.0",
+    "tree-sitter-c": "git://github.com/tree-sitter/tree-sitter-c.git"
+  },
+  "devDependencies": {
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.1"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
-    "tree_sitter": {
+    "tree-sitter": {
       "optional": true
     }
   },
-  "devDependencies": {
-    "tree-sitter-c": "git://github.com/tree-sitter/tree-sitter-c.git",
-    "tree-sitter-cli": "^0.24.7",
-    "prebuildify": "^6.0.0"
+  "overrides": {
+    "tree-sitter": "^0.25.0"
   },
   "scripts": {
     "test": "tree-sitter test",
@@ -41,8 +45,9 @@
     "install": "node-gyp-build",
     "prebuildify": "prebuildify --napi --strip"
   },
+  "type": "module",
   "repository": {
     "type": "git",
-    "url": "git://github.com/theHamsta/tree-sitter-glsl.git"
+    "url": "git+https://github.com/tree-sitter-grammars/tree-sitter-glsl.git"
   }
 }
