@@ -1,4 +1,4 @@
-// swift-tools-version:5.3
+// swift-tools-version:5.6
 import PackageDescription
 
 let package = Package(
@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "TreeSitterGlsl", targets: ["TreeSitterGlsl"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ChimeHQ/SwiftTreeSitter", from: "0.8.0"),
+        .package(url: "https://github.com/tree-sitter/swift-tree-sitter", from: "0.8.0"),
     ],
     targets: [
         .target(name: "TreeSitterGlsl",
@@ -48,7 +48,7 @@ let package = Package(
          .testTarget(
                 name: "TreeSitterGlslTests",
                 dependencies: [
-                    "SwiftTreeSitter",
+                    .product(name: "SwiftTreeSitter", package: "swift-tree-sitter"),
                     "TreeSitterGlsl",
                 ],
                 path: "bindings/swift/TreeSitterGlslTests")

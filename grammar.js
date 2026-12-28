@@ -1,6 +1,6 @@
-const C = require("tree-sitter-c/grammar")
+import C from "tree-sitter-c/grammar.js";
 
-module.exports = grammar(C, {
+export default grammar(C, {
     name: 'glsl',
 
     conflicts: ($, original) => original.concat([
